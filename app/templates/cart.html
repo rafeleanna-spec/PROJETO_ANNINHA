@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Seu Carrinho</h1>
+
+{% for produto in produtos %}
+    <div>
+        <h3>{{ produto.nome }}</h3>
+        <p>R$ {{ produto.preco }}</p>
+    </div>
+{% endfor %}
+
+{% endblock %}

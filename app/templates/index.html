@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <h1>
+            Moda que circula.<br>
+            Estilo que permanece.<br>
+            Consciência que transforma.
+        </h1>
+        <a href="{{ url_for('main.products') }}" class="btn-primary">
+            Explorar Coleção
+        </a>
+    </div>
+</section>
+
+<section class="section animar">
+    <h2 style="margin-bottom: 40px;">Destaques</h2>
+
+    <div class="produtos-container">
+        {% for produto in produtos %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + produto.imagem) }}">
+            <h3>{{ produto.nome }}</h3>
+            <p>R$ {{ produto.preco }}</p>
+            <a href="{{ url_for('cart.add_to_cart', id=produto.id) }}" class="btn-primary">
+                Adicionar
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="proposito">
+    <h2>
+        Cada peça tem história.<br>
+        Cada compra constrói o futuro.
+    </h2>
+</section>
+
+{% endblock %}

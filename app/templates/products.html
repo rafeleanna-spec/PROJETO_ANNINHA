@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="section">
+    <h1 style="margin-bottom:40px;">Nossa Coleção</h1>
+
+    <div class="produtos-container">
+        {% for produto in produtos %}
+        <div class="card">
+
+            <img 
+                src="{{ url_for('static', filename='images/' + produto.imagem) }}"
+                alt="{{ produto.nome }}"
+                width="200"
+            >
+
+            <h3>{{ produto.nome }}</h3>
+            <p>{{ produto.descricao }}</p>
+            <p><strong>R$ {{ produto.preco }}</strong></p>
+
+            <a href="{{ url_for('cart.add_to_cart', id=produto.id) }}" class="btn-primary">
+                Adicionar ao carrinho
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

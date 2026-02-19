@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Painel Administrativo</h1>
+
+<a href="{{ url_for('main.novo_produto') }}">➕ Novo Produto</a>
+
+<hr>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Imagem</th>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Visível</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for produto in produtos %}
+    <tr>
+        <td>
+            {% if produto.imagem %}
+                <img src="{{ url_for('static', filename='images/' + produto.imagem) }}" width="80">
+            {% endif %}
+        </td>
+        <td>{{ produto.nome }}</td>
+        <td>R$ {{ produto.preco }}</td>
+        <td>{{ 'Sim' if produto.visivel else 'Não' }}</td>
+        <td>
+            <a href="{{ url_for('main.deletar_produto', id=produto.id) }}">
+                🗑 Deletar
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

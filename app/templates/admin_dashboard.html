@@ -1,0 +1,10 @@
+<h1>Painel Administrativo</h1>
+
+<a href="{{ url_for('admin.add_product') }}">Adicionar Produto</a>
+
+{% for produto in produtos %}
+    <div>
+        {{ produto.nome }} - R$ {{ produto.preco }}
+        <a href="{{ url_for('admin.delete_product', id=produto.id) }}">Excluir</a>
+    </div>
+{% endfor %}
